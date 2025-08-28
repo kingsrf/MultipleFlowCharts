@@ -1,0 +1,87 @@
+
+1. Basic flow chart: Customer Checkout Process
+flowchart TD
+    A[Start] --> B(Add Item to Cart);
+    B --> C(Proceed to Checkout);
+    C --> D(Enter Shipping Info);
+    D --> E(Enter Payment Info);
+    E --> F(Place Order);
+    F --> G(Order Confirmation);
+    G --> H[End];
+
+
+2. System Flow Chart: Order Processing Architecture
+graph TD
+    subgraph "ShopSphere System"
+        A[Web Frontend]
+        B[Backend API]
+        C[(Product DB)]
+        D[(Orders DB)]
+    end
+
+    subgraph "External Services"
+        E[Payment Gateway API]
+        F[Shipping API]
+    end
+
+    A -- HTTP Request --> B;
+    B -- SQL Query --> C;
+    B -- Creates Order --> D;
+    B -- Processes Payment --> E;
+    B -- Arranges Delivery --> F;
+
+
+3. Workflow Diagram: New Feature Development
+flowchart TD
+    A(Idea Prioritization) --> B(Design Sprints);
+    B --> C(Development Cycles);
+    C --> D{QA Testing};
+    D -- Pass --> E(Deployment);
+    D -- Fail --> C;
+    E --> F(Feature Live);
+
+
+4. Data Flow Chart: Customer Data Management
+flowchart TD
+    A[Customer] -- Enters Data --> B(Registration Form);
+    B -- Submits New User Data --> C{Process Registration};
+    C -- Stores Cleaned Data --> D[(Customer Database)];
+    E{Generate Analytics} -- Reads Customer & Order Data --> D;
+    E --> F[/Sales Analytics Dashboard/];
+
+
+5. Decision Flow Chart: Promo Code Validation
+flowchart TD
+    A(Start: Apply Code) --> B{Code Valid?};
+    B -- No --> C[Error: Invalid Code];
+    B -- Yes --> D{Cart > Minimum?};
+    D -- No --> E[Error: Minimum Spend Not Met];
+    D -- Yes --> F{Not Expired?};
+    F -- No --> G[Error: Code Expired];
+    F -- Yes --> H(Success: Apply Discount);
+
+6. Swimlane Flow Chart: Product Return Process
+flowchart TD
+    subgraph Customer
+        A(Initiates Return Request) --> B(Ships Item Back);
+    end
+
+    subgraph Customer Support
+        C(Receives Request) --> D{Approve Return?};
+        D -- Yes --> E(Notifies Warehouse);
+        D -- No --> F(Notifies Customer of Rejection);
+    end
+
+    subgraph Warehouse
+        G(Receives Item) --> H(Inspects Item);
+        H --> I(Confirms Receipt);
+    end
+    
+    subgraph Finance
+        J(Receives Confirmation) --> K(Issues Refund);
+    end
+
+    A --> C;
+    E --> G;
+    I --> J;
+    K --> A;
